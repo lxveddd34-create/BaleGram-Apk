@@ -115,8 +115,15 @@ jobs:
           for p in assets-*.zip; do unzip -oq "$p" -d app/src/main/assets; done
           cp pig.html app/src/main/assets/pig.html
           mkdir -p app/src/main/assets/sounds
-          for pair in send:ui-send-12 receive:ready-chime-07 end:ui-call-end-18; do
-            name="${pair%%:*}"; source="${pair#*:}"
-            [ -s "app/src/main/assets/sounds/$name.mp3" ] || curl -fL --retry 0 --connect-timeout 3 --max-time 5 "https://sfxmint.com/dl/$source.mp3" -o "app/src/main/assets/sounds/$name.mp3" || rm -f "app/src/main/assets/sounds/$name.mp3"
-          done
-          [ -s app/src/main/assets/sounds/ring.mp3 ] || curl -fL --retry 0 --conne
+          # Offline build: use bundled sounds or native Android fallback.
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Prepare APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk BaleGram.apk
+     
