@@ -117,6 +117,6 @@ jobs:
           mkdir -p app/src/main/assets/sounds
           for pair in send:ui-send-12 receive:ready-chime-07 end:ui-call-end-18; do
             name="${pair%%:*}"; source="${pair#*:}"
-            curl -fL --retry 2 --max-time 25 "https://sfxmint.com/dl/$source.mp3" -o "app/src/main/assets/sounds/$name.mp3" || rm -f "app/src/main/assets/sounds/$name.mp3"
+            [ -s "app/src/main/assets/sounds/$name.mp3" ] || curl -fL --retry 0 --connect-timeout 3 --max-time 5 "https://sfxmint.com/dl/$source.mp3" -o "app/src/main/assets/sounds/$name.mp3" || rm -f "app/src/main/assets/sounds/$name.mp3"
           done
-          curl -fL --retry 2 --max-time 25 "https://sfxjar.com/audio/synth-ringback-us.mp3" -o app/src/main/assets/sounds/ring.mp3 || rm -f app/src/ma
+          [ -s app/src/main/assets/sounds/ring.mp3 ] || curl -fL --retry 0 --conne
