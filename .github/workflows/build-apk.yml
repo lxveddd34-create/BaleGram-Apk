@@ -37,7 +37,7 @@ jobs:
           cat > app/build.gradle <<'BALE_EOF'
           plugins { id 'com.android.application' }
           android { namespace 'com.balegram.messenger'; compileSdk 35
-           defaultConfig { applicationId 'com.balegram.messenger'; minSdk 23; targetSdk 34; versionCode 30; versionName '30.0' }
+           defaultConfig { applicationId 'com.balegram.messenger'; minSdk 23; targetSdk 34; versionCode 31; versionName '31.0' }
            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           BALE_EOF
@@ -68,9 +68,16 @@ jobs:
            if(b==null||web.restoreState(b)==null)web.loadUrl(HOME);}
            private String ui29(java.util.concurrent.Callable<String> action){try{java.util.concurrent.FutureTask<String> task=new java.util.concurrent.FutureTask<>(action);runOnUiThread(task);return task.get(8,java.util.concurrent.TimeUnit.SECONDS);}catch(Exception e){return "";}}
            private void cancelVoice29(){if(voice29!=null){try{voice29.reset();}catch(Exception ignored){}try{voice29.release();}catch(Exception ignored){}voice29=null;}if(voiceFile29!=null){voiceFile29.delete();voiceFile29=null;}}
+           private android.media.MediaPlayer ringPlayer31; private android.media.ToneGenerator ringTone31; private android.media.Ringtone incoming31;
+           private void stopRing31(){if(ringPlayer31!=null){ringPlayer31.release();ringPlayer31=null;}if(ringTone31!=null){ringTone31.stopTone();ringTone31.release();ringTone31=null;}if(incoming31!=null){incoming31.stop();incoming31=null;}}
+           private void playEffect31(String name){if(!Arrays.asList("send","receive","end").contains(name))return;try{android.content.res.AssetFileDescriptor fd=getAssets().openFd("sounds/"+name+".mp3");android.media.MediaPlayer mp=new android.media.MediaPlayer();try{mp.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());}finally{fd.close();}mp.setAudioAttributes(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());mp.setVolume(.65f,.65f);mp.setOnCompletionListener(x->x.release());mp.setOnErrorListener((x,a,b)->{x.release();return true;});mp.setOnPreparedListener(x->x.start());mp.prepareAsync();}catch(Exception e){try{android.media.Ringtone r=android.media.RingtoneManager.getRingtone(MainActivity.this,android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION));if(r!=null){r.play();new Handler(Looper.getMainLooper()).postDelayed(()->r.stop(),700);}}catch(Exception ignored){}}}
            private boolean audioActive30=false;private int audioMode30;private boolean speakerBefore30;
            private void routeAudio30(boolean active,boolean speaker){try{android.media.AudioManager am=(android.media.AudioManager)getSystemService(AUDIO_SERVICE);if(active){if(!audioActive30){audioMode30=am.getMode();speakerBefore30=am.isSpeakerphoneOn();audioActive30=true;}am.setMode(android.media.AudioManager.MODE_IN_COMMUNICATION);if(Build.VERSION.SDK_INT>=31){int type=speaker?android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER:android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE;boolean routed=false;for(android.media.AudioDeviceInfo d:am.getAvailableCommunicationDevices()){if(d.getType()==type){routed=am.setCommunicationDevice(d);break;}}if(!routed)am.setSpeakerphoneOn(speaker);}else am.setSpeakerphoneOn(speaker);}else if(audioActive30){if(Build.VERSION.SDK_INT>=31)am.clearCommunicationDevice();am.setSpeakerphoneOn(speakerBefore30);am.setMode(audioMode30);audioActive30=false;}}catch(Exception ignored){}}
            public class Native27 {
+           @JavascriptInterface public String voiceLevel31(){return ui29(()->{if(!trusted(Uri.parse(web.getUrl()))||voice29==null)return "0";try{return String.valueOf(voice29.getMaxAmplitude());}catch(Exception e){return "0";}});}
+           @JavascriptInterface public void sound31(String name){runOnUiThread(()->{if(trusted(Uri.parse(web.getUrl())))playEffect31(name);});}
+           @JavascriptInterface public void ring31(boolean active,boolean incoming){runOnUiThread(()->{stopRing31();if(!active||!trusted(Uri.parse(web.getUrl())))return;try{if(incoming){incoming31=android.media.RingtoneManager.getRingtone(MainActivity.this,android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_RINGTONE));if(Build.VERSION.SDK_INT>=28)incoming31.setLooping(true);incoming31.play();}else{try(android.content.res.AssetFileDescriptor fd=getAssets().openFd("sounds/ring.mp3")){ringPlayer31=new android.media.MediaPlayer();ringPlayer31.setAudioAttributes(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());ringPlayer31.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());ringPlayer31.setLooping(true);ringPlayer31.setVolume(.55f,.55f);ringPlayer31.setOnPreparedListener(x->{if(x==ringPlayer31)x.start();});ringPlayer31.prepareAsync();}catch(Exception missing){if(ringPlayer31!=null){ringPlayer31.release();ringPlayer31=null;}ringTone31=new android.media.ToneGenerator(android.media.AudioManager.STREAM_VOICE_CALL,55);ringTone31.startTone(android.media.ToneGenerator.TONE_SUP_RINGTONE);}}}catch(Exception ignored){}});}
+
            @JavascriptInterface public void callAudio30(boolean active,boolean speaker){runOnUiThread(()->{if(!active||trusted(Uri.parse(web.getUrl())))routeAudio30(active,speaker);});}
            @JavascriptInterface public String startVoice29(){return ui29(()->{if(background||!trusted(Uri.parse(web.getUrl())))return "foreground";if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)return "permission";if(voice29!=null)return "busy";for(int source:new int[]{android.media.MediaRecorder.AudioSource.MIC,android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION}){try{voiceFile29=java.io.File.createTempFile("balevoice",".m4a",getCacheDir());voice29=new android.media.MediaRecorder();voice29.setAudioSource(source);voice29.setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4);voice29.setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC);voice29.setAudioEncodingBitRate(64000);voice29.setAudioSamplingRate(44100);voice29.setMaxDuration(60000);voice29.setOutputFile(voiceFile29.getAbsolutePath());voice29.prepare();voice29.start();return "ok";}catch(Exception e){cancelVoice29();}}return "busy";});}
            @JavascriptInterface public String stopVoice29(boolean discard){return ui29(()->{if(!trusted(Uri.parse(web.getUrl()))||voice29==null)return "";try{if(discard||background)return "";voice29.stop();if(voiceFile29.length()==0||voiceFile29.length()>10*1024*1024)return "";try(java.io.FileInputStream in=new java.io.FileInputStream(voiceFile29);java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){byte[] chunk=new byte[8192];int n;while((n=in.read(chunk))!=-1)out.write(chunk,0,n);return "data:audio/mp4;base64,"+android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP);}}catch(Exception e){return "";}finally{cancelVoice29();}});}
@@ -82,14 +89,14 @@ jobs:
 
            @JavascriptInterface public void settings(){runOnUiThread(()->{if(trusted(Uri.parse(web.getUrl())))startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));});}
            @JavascriptInterface public void requestNotice(){runOnUiThread(()->{if(trusted(Uri.parse(web.getUrl()))&&Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},44);});}
-           @JavascriptInterface public void notify(String title,String body){runOnUiThread(()->{if(!trusted(Uri.parse(web.getUrl()))||(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED))return;NotificationManager nm=getSystemService(NotificationManager.class);if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new NotificationChannel("messages","Сообщения Bale Gram",NotificationManager.IMPORTANCE_HIGH));Notification.Builder n=Build.VERSION.SDK_INT>=26?new Notification.Builder(MainActivity.this,"messages"):new Notification.Builder(MainActivity.this);n.setSmallIcon(android.R.drawable.ic_dialog_email).setContentTitle(title).setContentText(body).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(MainActivity.this,0,new Intent(MainActivity.this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));nm.notify((int)System.currentTimeMillis(),n.build());});}
+           @JavascriptInterface public void notify(String title,String body){runOnUiThread(()->{if(!trusted(Uri.parse(web.getUrl()))||(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED))return;NotificationManager nm=getSystemService(NotificationManager.class);if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel("messages31","Сообщения Bale Gram",NotificationManager.IMPORTANCE_DEFAULT);ch.setSound(null,null);nm.createNotificationChannel(ch);}Notification.Builder n=Build.VERSION.SDK_INT>=26?new Notification.Builder(MainActivity.this,"messages31"):new Notification.Builder(MainActivity.this);n.setDefaults(0).setVisibility(Notification.VISIBILITY_PRIVATE).setSmallIcon(android.R.drawable.ic_dialog_email).setContentTitle(title).setContentText(body).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(MainActivity.this,0,new Intent(MainActivity.this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));nm.notify((int)System.currentTimeMillis(),n.build());});}
            }
            private void finishPermission(){if(pending==null)return;ArrayList<String> ok=new ArrayList<>();for(String x:pending.getResources()){if(x.equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE)&&checkSelfPermission(android.Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)ok.add(x);if(x.equals(PermissionRequest.RESOURCE_AUDIO_CAPTURE)&&checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ok.add(x);}if(ok.isEmpty()||ok.size()!=pending.getResources().length)pending.deny();else pending.grant(ok.toArray(new String[0]));pending=null;}
            @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(r==43)finishPermission();}
            @Override protected void onActivityResult(int r,int c,Intent i){super.onActivityResult(r,c,i);if(r==42&&picker!=null){picker.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(c,i));picker=null;}}
            @Override protected void onSaveInstanceState(Bundle b){web.saveState(b);super.onSaveInstanceState(b);}
            @Override protected void onResume(){super.onResume();background=false;}
-           @Override protected void onDestroy(){routeAudio30(false,false);cancelVoice29();super.onDestroy();}
+           @Override protected void onDestroy(){stopRing31();routeAudio30(false,false);cancelVoice29();super.onDestroy();}
            @Override protected void onPause(){background=true;cancelVoice29();super.onPause();CookieManager.getInstance().flush();}
            @Override public void onBackPressed(){web.evaluateJavascript("window.baleNativeBack ? window.baleNativeBack() : false", result->{if(!"true".equals(result)){if(web.canGoBack())web.goBack();else moveTaskToBack(true);}});}
           }
@@ -106,19 +113,10 @@ jobs:
           mkdir -p app/src/main/assets
           cp index.html app/src/main/assets/
           for p in assets-*.zip; do unzip -oq "$p" -d app/src/main/assets; done
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-      - name: Install SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Build APK
-        run: gradle :app:assembleDebug --no-daemon
-      - name: Prepare APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk BaleGram.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: BaleGram-APK
-          path: BaleGram.apk
-          if-no-files-found: error
-          retention-days: 7
+          cp pig.html app/src/main/assets/pig.html
+          mkdir -p app/src/main/assets/sounds
+          for pair in send:ui-send-12 receive:ready-chime-07 end:ui-call-end-18; do
+            name="${pair%%:*}"; source="${pair#*:}"
+            curl -fL --retry 2 --max-time 25 "https://sfxmint.com/dl/$source.mp3" -o "app/src/main/assets/sounds/$name.mp3" || rm -f "app/src/main/assets/sounds/$name.mp3"
+          done
+          curl -fL --retry 2 --max-time 25 "https://sfxjar.com/audio/synth-ringback-us.mp3" -o app/src/main/assets/sounds/ring.mp3 || rm -f app/src/ma
