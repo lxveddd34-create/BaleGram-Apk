@@ -37,7 +37,7 @@ jobs:
           cat > app/build.gradle <<'BALE_EOF'
           plugins { id 'com.android.application' }
           android { namespace 'com.balegram.messenger'; compileSdk 35
-           defaultConfig { applicationId 'com.balegram.messenger'; minSdk 23; targetSdk 34; versionCode 21; versionName '20.1' }
+           defaultConfig { applicationId 'com.balegram.messenger'; minSdk 23; targetSdk 34; versionCode 26; versionName '26.0' }
            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           BALE_EOF
@@ -59,7 +59,7 @@ jobs:
            private boolean trusted(Uri u){return u!=null&&"https".equals(u.getScheme())&&"balegramoff.neocities.org".equalsIgnoreCase(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
            @Override public void onCreate(Bundle b){super.onCreate(b);web=new WebView(this);web.setBackgroundColor(0xff141416);setContentView(web);WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(true);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setMediaPlaybackRequiresUserGesture(true);CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
            web.setWebViewClient(new WebViewClient(){
-           @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){Uri u=r.getUrl();if(trusted(u)&&"GET".equals(r.getMethod())){String p=u.getPath();String file=(p==null||p.equals("/")||p.equals("/index.html"))?"index.html":p.equals("/pig.html")?"pig.html":null;if(file!=null){try{return new WebResourceResponse("text/html","UTF-8",200,"OK",Collections.singletonMap("Cache-Control","no-store"),getAssets().open(file));}catch(java.io.IOException e){return new WebResourceResponse("text/plain","UTF-8",500,"Asset missing",Collections.emptyMap(),new java.io.ByteArrayInputStream("Asset missing".getBytes(java.nio.charset.StandardCharsets.UTF_8)));}}}return super.shouldInterceptRequest(v,r);}
+           @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){Uri u=r.getUrl();if(trusted(u)&&"GET".equals(r.getMethod())){String p=u.getPath();String file=(p==null||p.equals("/")||p.equals("/index.html"))?"index.html":p.equals("/pig.html")?"pig.html":(p.matches("/(emoji|media|gifts)/[a-zA-Z0-9_.-]+"))?p.substring(1):null;if(file!=null){try{return new WebResourceResponse(file.endsWith(".png")?"image/png":file.endsWith(".webp")?"image/webp":file.endsWith(".gif")?"image/gif":"text/html",file.endsWith(".html")?"UTF-8":null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),getAssets().open(file));}catch(java.io.IOException e){return new WebResourceResponse("text/plain","UTF-8",500,"Asset missing",Collections.emptyMap(),new java.io.ByteArrayInputStream("Asset missing".getBytes(java.nio.charset.StandardCharsets.UTF_8)));}}}return super.shouldInterceptRequest(v,r);}
            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){if(!r.isForMainFrame())return false;Uri u=r.getUrl();if(trusted(u))return false;if(Arrays.asList("https","http","tg","mailto").contains(u.getScheme())){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(ActivityNotFoundException e){Toast.makeText(MainActivity.this,"Нет приложения для ссылки",Toast.LENGTH_SHORT).show();}}return true;}
            @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())new AlertDialog.Builder(MainActivity.this).setTitle("Нет подключения").setMessage("Проверь интернет и доступность Bale Gram.").setPositiveButton("Повторить",(d,w)->web.loadUrl(HOME)).setNegativeButton("Закрыть",null).show();}});
            web.setWebChromeClient(new WebChromeClient(){@Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams fp){if(picker!=null)picker.onReceiveValue(null);picker=cb;try{startActivityForResult(fp.createIntent(),42);}catch(Exception e){picker.onReceiveValue(null);picker=null;}return true;}
@@ -84,7 +84,8 @@ jobs:
       - name: Bundle offline interface
         run: |
           mkdir -p app/src/main/assets
-          cp index.html pig.html app/src/main/assets/
+          cp index.html app/src/main/assets/
+          for p in assets-*.zip; do unzip -oq "$p" -d app/src/main/assets; done
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
