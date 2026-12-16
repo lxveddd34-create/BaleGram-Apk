@@ -67,48 +67,48 @@ body.capture .stage-wrap { padding: 0; }
   <section class="hero" id="hero">
     <svg id="pattern" class="pattern" aria-hidden="true"></svg>
     <div class="stage-wrap">
-<svg id="stage" class="stage" viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Свинка Копатель">
+<svg style="visibility:hidden" id="stage" class="stage" viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Свинка Копатель">
   <defs>
     <!-- All colours come from CSS variables set by skins.js, so a new variant = a new palette. -->
     <radialGradient id="gPig" cx="0.34" cy="0.28" r="0.95">
-      <stop offset="0" style="stop-color:var(--pig-1)"/>
-      <stop offset="0.5" style="stop-color:var(--pig-2)"/>
-      <stop offset="1" style="stop-color:var(--pig-3)"/>
+      <stop offset="0" style="stop-color:#ffe0e8"/>
+      <stop offset="0.5" style="stop-color:#ffadc0"/>
+      <stop offset="1" style="stop-color:#e46f90"/>
     </radialGradient>
     <radialGradient id="gSnout" cx="0.38" cy="0.3" r="0.9">
-      <stop offset="0" style="stop-color:var(--snout-1)"/>
-      <stop offset="1" style="stop-color:var(--snout-2)"/>
+      <stop offset="0" style="stop-color:#ffcfda"/>
+      <stop offset="1" style="stop-color:#f28aa5"/>
     </radialGradient>
     <linearGradient id="gEar" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" style="stop-color:var(--pig-2)"/>
-      <stop offset="1" style="stop-color:var(--pig-3)"/>
+      <stop offset="0" style="stop-color:#ffadc0"/>
+      <stop offset="1" style="stop-color:#e46f90"/>
     </linearGradient>
     <linearGradient id="gHelm" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0" style="stop-color:var(--helm-1)"/>
-      <stop offset="0.45" style="stop-color:var(--helm-2)"/>
-      <stop offset="1" style="stop-color:var(--helm-3)"/>
+      <stop offset="0" style="stop-color:#b8fff6"/>
+      <stop offset="0.45" style="stop-color:#3fe3dc"/>
+      <stop offset="1" style="stop-color:#139aa3"/>
     </linearGradient>
     <linearGradient id="gPick" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" style="stop-color:var(--pick-1)"/>
-      <stop offset="0.55" style="stop-color:var(--pick-2)"/>
-      <stop offset="1" style="stop-color:var(--pick-3)"/>
+      <stop offset="0" style="stop-color:#c9fff8"/>
+      <stop offset="0.55" style="stop-color:#35dcd6"/>
+      <stop offset="1" style="stop-color:#128a94"/>
     </linearGradient>
     <linearGradient id="gHandle" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" style="stop-color:var(--handle-1)"/>
-      <stop offset="0.55" style="stop-color:var(--handle-2)"/>
-      <stop offset="1" style="stop-color:var(--handle-3)"/>
+      <stop offset="0" style="stop-color:#b78450"/>
+      <stop offset="0.55" style="stop-color:#8a5a2d"/>
+      <stop offset="1" style="stop-color:#5b3a1b"/>
     </linearGradient>
     <radialGradient id="gGlow">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.35" style="stop-color:var(--glow)" stop-opacity="0.55"/>
-      <stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/>
+      <stop offset="0.35" style="stop-color:#6ff5ea" stop-opacity="0.55"/>
+      <stop offset="1" style="stop-color:#6ff5ea" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="gShadow">
       <stop offset="0" stop-color="#05283f" stop-opacity="0.55"/>
       <stop offset="0.6" stop-color="#05283f" stop-opacity="0.28"/>
       <stop offset="1" stop-color="#05283f" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="gBelly"><stop offset="0" style="stop-color:var(--belly)" stop-opacity="0.85"/><stop offset="0.6" style="stop-color:var(--belly)" stop-opacity="0.45"/><stop offset="1" style="stop-color:var(--belly)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gBelly"><stop offset="0" style="stop-color:#ffd0dc" stop-opacity="0.85"/><stop offset="0.6" style="stop-color:#ffd0dc" stop-opacity="0.45"/><stop offset="1" style="stop-color:#ffd0dc" stop-opacity="0"/></radialGradient>
     <linearGradient id="gStreak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.7"/></linearGradient>
     <pattern id="pxPattern" width="16" height="16" patternUnits="userSpaceOnUse">
       <rect width="8" height="8" fill="#fff" fill-opacity="0.09"/>
@@ -131,24 +131,24 @@ body.capture .stage-wrap { padding: 0; }
   <g id="pigRoot">
     <!-- stubby legs -->
     <g id="legB">
-      <rect x="94" y="274" width="32" height="28" rx="14" fill="url(#gPig)" stroke="var(--pig-edge)" stroke-width="2.4"/>
-      <path d="M95.2,292 H124.8 V293 Q124.8,301 112,301 H108 Q95.2,301 95.2,293 Z" fill="var(--hoof)"/>
+      <rect x="94" y="274" width="32" height="28" rx="14" fill="url(#gPig)" stroke="#c65a78" stroke-width="2.4"/>
+      <path d="M95.2,292 H124.8 V293 Q124.8,301 112,301 H108 Q95.2,301 95.2,293 Z" fill="#c9507a"/>
       <path d="M110,294 V301" stroke="#000" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/>
     </g>
     <g id="legF">
-      <rect x="140" y="274" width="32" height="28" rx="14" fill="url(#gPig)" stroke="var(--pig-edge)" stroke-width="2.4"/>
-      <path d="M141.2,292 H170.8 V293 Q170.8,301 158,301 H154 Q141.2,301 141.2,293 Z" fill="var(--hoof)"/>
+      <rect x="140" y="274" width="32" height="28" rx="14" fill="url(#gPig)" stroke="#c65a78" stroke-width="2.4"/>
+      <path d="M141.2,292 H170.8 V293 Q170.8,301 158,301 H154 Q141.2,301 141.2,293 Z" fill="#c9507a"/>
       <path d="M156,294 V301" stroke="#000" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/>
     </g>
 
     <g id="bodyG">
       <!-- tail -->
       <g id="tail">
-        <path d="M76,246 C54,248 44,228 56,218 C66,210 78,220 70,228" fill="none" stroke="var(--pig-edge)" stroke-width="10.5" stroke-linecap="round"/>
-        <path d="M76,246 C54,248 44,228 56,218 C66,210 78,220 70,228" fill="none" stroke="var(--pig-2)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M76,246 C54,248 44,228 56,218 C66,210 78,220 70,228" fill="none" stroke="#c65a78" stroke-width="10.5" stroke-linecap="round"/>
+        <path d="M76,246 C54,248 44,228 56,218 C66,210 78,220 70,228" fill="none" stroke="#ffadc0" stroke-width="6" stroke-linecap="round"/>
       </g>
       <!-- torso -->
-      <ellipse cx="132" cy="244" rx="58" ry="50" fill="url(#gPig)" stroke="var(--pig-edge)" stroke-width="2.4"/>
+      <ellipse cx="132" cy="244" rx="58" ry="50" fill="url(#gPig)" stroke="#c65a78" stroke-width="2.4"/>
       <g clip-path="url(#clipBody)">
         <ellipse cx="136" cy="268" rx="42" ry="32" fill="url(#gBelly)"/>
         <ellipse cx="100" cy="212" rx="22" ry="9" fill="#fff" opacity="0.26" transform="rotate(-28 100 212)"/>
@@ -157,10 +157,10 @@ body.capture .stage-wrap { padding: 0; }
 
       <!-- far arm (free arm): short chubby stub -->
       <g id="farArm">
-        <path id="farArmOut" d="" fill="none" stroke="var(--pig-edge)" stroke-width="25" stroke-linecap="round"/>
-        <path id="farArmIn" d="" fill="none" stroke="var(--pig-2)" stroke-width="20.5" stroke-linecap="round"/>
-        <path id="farArmHi" d="" fill="none" stroke="var(--pig-1)" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
-        <circle id="farHandOut" r="14.5" fill="var(--pig-edge)"/>
+        <path id="farArmOut" d="" fill="none" stroke="#c65a78" stroke-width="25" stroke-linecap="round"/>
+        <path id="farArmIn" d="" fill="none" stroke="#ffadc0" stroke-width="20.5" stroke-linecap="round"/>
+        <path id="farArmHi" d="" fill="none" stroke="#ffe0e8" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+        <circle id="farHandOut" r="14.5" fill="#c65a78"/>
         <circle id="farHand" r="12" fill="url(#gPig)"/>
       </g>
 
@@ -169,60 +169,60 @@ body.capture .stage-wrap { padding: 0; }
 
       <!-- head -->
       <g id="headG">
-        <g id="earL"><path d="M80,124 C56,112 40,94 48,76 C64,72 90,88 106,110 Z" fill="url(#gEar)" stroke="var(--pig-edge)" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M76,116 C64,106 56,96 58,86 C68,88 82,98 92,110 Z" fill="var(--ear-in)"/></g>
-        <g id="earR"><path d="M184,124 C208,112 224,94 216,76 C200,72 174,88 158,110 Z" fill="url(#gEar)" stroke="var(--pig-edge)" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M188,116 C200,106 208,96 206,86 C196,88 182,98 172,110 Z" fill="var(--ear-in)"/></g>
+        <g id="earL"><path d="M80,124 C56,112 40,94 48,76 C64,72 90,88 106,110 Z" fill="url(#gEar)" stroke="#c65a78" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M76,116 C64,106 56,96 58,86 C68,88 82,98 92,110 Z" fill="#ff8fae"/></g>
+        <g id="earR"><path d="M184,124 C208,112 224,94 216,76 C200,72 174,88 158,110 Z" fill="url(#gEar)" stroke="#c65a78" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M188,116 C200,106 208,96 206,86 C196,88 182,98 172,110 Z" fill="#ff8fae"/></g>
 
-        <ellipse cx="132" cy="160" rx="70" ry="64" fill="url(#gPig)" stroke="var(--pig-edge)" stroke-width="2.6"/>
+        <ellipse cx="132" cy="160" rx="70" ry="64" fill="url(#gPig)" stroke="#c65a78" stroke-width="2.6"/>
         <g clip-path="url(#clipHead)">
           <ellipse cx="94" cy="124" rx="28" ry="11" fill="#fff" opacity="0.24" transform="rotate(-30 94 124)"/>
           <ellipse cx="196" cy="190" rx="26" ry="48" fill="#000" opacity="0.06"/>
           <path d="M70,186 q10,40 62,42 q-70,6 -76,-50 z" fill="#000" opacity="0.04"/>
         </g>
         <!-- cheek -->
-        <ellipse cx="98" cy="184" rx="13" ry="8" fill="var(--blush)" opacity="0.55"/>
+        <ellipse cx="98" cy="184" rx="13" ry="8" fill="#ff6f93" opacity="0.55"/>
 
         <!-- snout -->
         <g id="snout">
-          <ellipse cx="160" cy="180" rx="31" ry="20" fill="url(#gSnout)" stroke="var(--pig-edge)" stroke-width="2.2"/>
+          <ellipse cx="160" cy="180" rx="31" ry="20" fill="url(#gSnout)" stroke="#c65a78" stroke-width="2.2"/>
           <ellipse cx="150" cy="172" rx="13" ry="5" fill="#fff" opacity="0.38" transform="rotate(-12 150 172)"/>
-          <ellipse cx="151" cy="182" rx="4.4" ry="6.6" fill="var(--nostril)"/>
-          <ellipse cx="171" cy="182" rx="4.4" ry="6.6" fill="var(--nostril)"/>
+          <ellipse cx="151" cy="182" rx="4.4" ry="6.6" fill="#9a3157"/>
+          <ellipse cx="171" cy="182" rx="4.4" ry="6.6" fill="#9a3157"/>
         </g>
 
         <!-- mouth -->
-        <path id="mouthSmile" d="M147,203 Q161,214 177,203" fill="none" stroke="var(--pig-line)" stroke-width="3" stroke-linecap="round"/>
-        <path id="mouthSad" opacity="0" d="M148,210 Q162,200 176,210" fill="none" stroke="var(--pig-line)" stroke-width="3" stroke-linecap="round"/>
+        <path id="mouthSmile" d="M147,203 Q161,214 177,203" fill="none" stroke="#8f3556" stroke-width="3" stroke-linecap="round"/>
+        <path id="mouthSad" opacity="0" d="M148,210 Q162,200 176,210" fill="none" stroke="#8f3556" stroke-width="3" stroke-linecap="round"/>
         <g id="mouthOpen" opacity="0">
-          <path d="M148,201 Q162,200 176,201 Q174,213 162,214 Q150,213 148,201 Z" fill="#6b1830" stroke="var(--pig-line)" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M148,201 Q162,200 176,201 Q174,213 162,214 Q150,213 148,201 Z" fill="#6b1830" stroke="#8f3556" stroke-width="2.6" stroke-linejoin="round"/>
           <path d="M153,209 Q162,204 171,209 Q167,213.5 162,213.5 Q157,213.5 153,209 Z" fill="#ff7a96"/>
         </g>
         <g id="mouthO" opacity="0">
-          <ellipse cx="162" cy="207" rx="5.6" ry="6.6" fill="#6b1830" stroke="var(--pig-line)" stroke-width="2.4"/>
+          <ellipse cx="162" cy="207" rx="5.6" ry="6.6" fill="#6b1830" stroke="#8f3556" stroke-width="2.4"/>
         </g>
 
         <!-- eyes -->
         <g id="eyes">
           <g id="eyeL" transform="translate(114 148)">
-            <ellipse rx="8.2" ry="10.4" fill="var(--eye)"/>
+            <ellipse rx="8.2" ry="10.4" fill="#2b1424"/>
             <circle cx="-2.6" cy="-3.6" r="3.2" fill="#fff"/><circle cx="2.6" cy="3.4" r="1.5" fill="#fff" opacity="0.85"/>
           </g>
           <g id="eyeR" transform="translate(164 146)">
-            <ellipse rx="8.2" ry="10.4" fill="var(--eye)"/>
+            <ellipse rx="8.2" ry="10.4" fill="#2b1424"/>
             <circle cx="-2.6" cy="-3.6" r="3.2" fill="#fff"/><circle cx="2.6" cy="3.4" r="1.5" fill="#fff" opacity="0.85"/>
           </g>
         </g>
-        <g id="eyesHappy" opacity="0" fill="none" stroke="var(--eye)" stroke-width="4.2" stroke-linecap="round">
+        <g id="eyesHappy" opacity="0" fill="none" stroke="#2b1424" stroke-width="4.2" stroke-linecap="round">
           <path d="M103,152 Q114,137 125,152"/><path d="M153,150 Q164,135 175,150"/>
         </g>
-        <g id="eyesSquint" opacity="0" fill="none" stroke="var(--eye)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <g id="eyesSquint" opacity="0" fill="none" stroke="#2b1424" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M103,140 L124,149 L103,158"/><path d="M176,138 L156,147 L176,156"/>
         </g>
-        <g id="brows" opacity="0" stroke="var(--pig-line)" stroke-width="3.6" stroke-linecap="round" fill="none">
+        <g id="brows" opacity="0" stroke="#8f3556" stroke-width="3.6" stroke-linecap="round" fill="none">
           <path d="M103,134 L125,141"/><path d="M176,132 L154,139"/>
         </g>
-        <g id="browsSad" opacity="0" stroke="var(--pig-line)" stroke-width="3.4" stroke-linecap="round" fill="none">
+        <g id="browsSad" opacity="0" stroke="#8f3556" stroke-width="3.4" stroke-linecap="round" fill="none">
           <path d="M103,141 L125,133"/><path d="M176,139 L154,131"/>
         </g>
         <path id="tear" opacity="0" d="M0,-8 C5,-1 7,4 0,8 C-7,4 -5,-1 0,-8 Z" fill="#a6e0ff" stroke="#5db6ee" stroke-width="1.2"/>
@@ -232,33 +232,33 @@ body.capture .stage-wrap { padding: 0; }
         <!-- helmet -->
         <g id="helmet">
           <path d="M62,148 L58,110 L68,90 L88,80 L176,80 L196,90 L206,110 L202,148 L184,148 L184,128 L84,128 L84,148 Z" transform="translate(0 4)" fill="#000" opacity="0.18"/>
-          <path d="M62,148 L58,110 L68,90 L88,80 L176,80 L196,90 L206,110 L202,148 L184,148 L184,128 L84,128 L84,148 Z" fill="url(#gHelm)" stroke="var(--helm-line)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M62,148 L58,110 L68,90 L88,80 L176,80 L196,90 L206,110 L202,148 L184,148 L184,128 L84,128 L84,148 Z" fill="url(#gHelm)" stroke="#0a4d5a" stroke-width="4" stroke-linejoin="round"/>
           <g clip-path="url(#clipHelm)">
             <rect x="52" y="74" width="160" height="80" fill="url(#pxPattern)"/>
-            <rect x="52" y="106" width="160" height="22" fill="var(--helm-3)" opacity="0.28"/>
-            <path d="M52,106 H212" stroke="var(--helm-line)" stroke-width="3" opacity="0.8"/>
-            <path d="M52,109.5 H212" stroke="var(--helm-hi)" stroke-width="2" opacity="0.55"/>
-            <path d="M74,100 L90,88 H174" fill="none" stroke="var(--helm-hi)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
-            <path d="M65,142 L63,112" fill="none" stroke="var(--helm-hi)" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
-            <path d="M194,96 L201,112 L197,146" fill="none" stroke="var(--helm-3)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
-            <rect x="102" y="90" width="9" height="9" fill="var(--helm-hi)" opacity="0.65"/>
-            <rect x="154" y="90" width="9" height="9" fill="var(--helm-hi)" opacity="0.4"/>
-            <rect x="128" y="113" width="9" height="9" fill="var(--helm-hi)" opacity="0.35"/>
-            <rect x="68" y="118" width="8" height="8" fill="var(--helm-hi)" opacity="0.5"/>
-            <rect x="188" y="118" width="8" height="8" fill="var(--helm-3)" opacity="0.5"/>
+            <rect x="52" y="106" width="160" height="22" fill="#139aa3" opacity="0.28"/>
+            <path d="M52,106 H212" stroke="#0a4d5a" stroke-width="3" opacity="0.8"/>
+            <path d="M52,109.5 H212" stroke="#d9fffa" stroke-width="2" opacity="0.55"/>
+            <path d="M74,100 L90,88 H174" fill="none" stroke="#d9fffa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+            <path d="M65,142 L63,112" fill="none" stroke="#d9fffa" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M194,96 L201,112 L197,146" fill="none" stroke="#139aa3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+            <rect x="102" y="90" width="9" height="9" fill="#d9fffa" opacity="0.65"/>
+            <rect x="154" y="90" width="9" height="9" fill="#d9fffa" opacity="0.4"/>
+            <rect x="128" y="113" width="9" height="9" fill="#d9fffa" opacity="0.35"/>
+            <rect x="68" y="118" width="8" height="8" fill="#d9fffa" opacity="0.5"/>
+            <rect x="188" y="118" width="8" height="8" fill="#139aa3" opacity="0.5"/>
             <ellipse cx="106" cy="86" rx="26" ry="5" fill="#fff" opacity="0.4"/>
           </g>
-          <path d="M84,128 H184" stroke="var(--helm-line)" stroke-width="3.2" opacity="0.55"/>
+          <path d="M84,128 H184" stroke="#0a4d5a" stroke-width="3.2" opacity="0.55"/>
           <path d="M84,131.5 H184" stroke="#000" stroke-width="3" opacity="0.1"/>
         </g>
       </g><!-- /headG -->
 
       <!-- near arm + hand: short chubby stub -->
       <g id="nearArm">
-        <path id="nearArmOut" d="" fill="none" stroke="var(--pig-edge)" stroke-width="26" stroke-linecap="round"/>
-        <path id="nearArmIn" d="" fill="none" stroke="var(--pig-2)" stroke-width="21.5" stroke-linecap="round"/>
-        <path id="nearArmHi" d="" fill="none" stroke="var(--pig-1)" stroke-width="5.5" stroke-linecap="round" opacity="0.6"/>
-        <circle id="nearHandOut" r="15" fill="var(--pig-edge)"/>
+        <path id="nearArmOut" d="" fill="none" stroke="#c65a78" stroke-width="26" stroke-linecap="round"/>
+        <path id="nearArmIn" d="" fill="none" stroke="#ffadc0" stroke-width="21.5" stroke-linecap="round"/>
+        <path id="nearArmHi" d="" fill="none" stroke="#ffe0e8" stroke-width="5.5" stroke-linecap="round" opacity="0.6"/>
+        <circle id="nearHandOut" r="15" fill="#c65a78"/>
         <circle id="nearHand" r="12.5" fill="url(#gPig)"/>
       </g>
     </g><!-- /bodyG -->
@@ -582,14 +582,14 @@ function buildPick() {
   var g0 = R.pick; while (g0.firstChild) g0.removeChild(g0.firstChild);
   var g = el('g', { transform: 'scale(.6)' }, g0);
   // handle (short: the pig holds it with ONE stubby hand)
-  el('rect', { x: -8.5, y: -106, width: 17, height: 156, rx: 5, fill: 'var(--pick-line)' }, g);
+  el('rect', { x: -8.5, y: -106, width: 17, height: 156, rx: 5, fill: '#0a4d5a' }, g);
   el('rect', { x: -5.5, y: -104, width: 11, height: 152, rx: 3.5, fill: 'url(#gHandle)' }, g);
   for (var y = -86; y < 44; y += 17) el('rect', { x: -5.5, y: y, width: 11, height: 2.4, fill: '#000', opacity: .16 }, g);
   el('rect', { x: -3.4, y: -102, width: 2.6, height: 148, fill: '#fff', opacity: .22 }, g);
   // head: stepped "voxel" crescent
   var R1 = [[-36, -118, 72, 22], [-62, -106, 28, 20], [34, -106, 28, 20], [-76, -92, 22, 24], [54, -92, 22, 24], [-84, -72, 18, 26], [66, -72, 18, 26]];
   var gH = el('g', {}, g);
-  R1.forEach(function (r) { el('rect', { x: r[0] - 3, y: r[1] - 3, width: r[2] + 6, height: r[3] + 6, fill: 'var(--pick-line)', stroke: 'var(--pick-line)', 'stroke-width': 3, 'stroke-linejoin': 'round' }, gH); });
+  R1.forEach(function (r) { el('rect', { x: r[0] - 3, y: r[1] - 3, width: r[2] + 6, height: r[3] + 6, fill: '#0a4d5a', stroke: '#0a4d5a', 'stroke-width': 3, 'stroke-linejoin': 'round' }, gH); });
   R1.forEach(function (r) {
     el('rect', { x: r[0], y: r[1], width: r[2], height: r[3], fill: 'url(#gPick)' }, gH);
     el('rect', { x: r[0], y: r[1], width: r[2], height: 4, fill: '#fff', opacity: .5 }, gH);
@@ -599,7 +599,7 @@ function buildPick() {
   });
   el('rect', { x: -22, y: -112, width: 8, height: 6, fill: '#fff', opacity: .9 }, gH);
   // binding
-  el('rect', { x: -11, y: -96, width: 22, height: 9, rx: 2, fill: 'var(--pick-line)' }, g);
+  el('rect', { x: -11, y: -96, width: 22, height: 9, rx: 2, fill: '#0a4d5a' }, g);
   el('rect', { x: -9, y: -94.5, width: 18, height: 6, rx: 1.5, fill: 'url(#gPick)' }, g);
 }
 
@@ -924,7 +924,7 @@ function render(t) {
 var raf = 0, t0 = 0, playing = false, finished = false, t_now = 0;
 function frame(now) {
   var t = (now - t0) / 1000; if (t < 0) t = 0;
-  t_now = t % D; render(t_now); raf = requestAnimationFrame(frame);
+  t_now = Math.min(t, D); render(t_now); if(t>=D){playing=false;finished=true;return;} raf = requestAnimationFrame(frame);
 }
 function play() {
   cancelAnimationFrame(raf); finished = false; playing = true; t_now = 0;
@@ -934,7 +934,7 @@ function seek(t) { cancelAnimationFrame(raf); playing = false; t_now = t; render
 
 /* ---------- card: dynamic data ---------- */
   var DEFAULT = {
-    owner_username: 'username', gift_number: 1, issued_count: 0, total_supply: 150000,
+    owner_username: 'username', gift_number: 1, issued_count: 0, total_supply: 250,
     model: { id: 'diamond', name: 'Diamond Miner', rarity: 80 }, symbol: { id: 'diamond', name: 'Diamond', rarity: 75 },
     backdrop: { id: 'sky_blue', name: 'Sky Blue', rarity: 82 }, value: 3, currency: '$', title: 'Свинка Копатель'
   };
@@ -1044,10 +1044,11 @@ function seek(t) { cancelAnimationFrame(raf); playing = false; t_now = t; render
     grab();
     DATA = null; setData(d || {});
     if (/[?&]capture=1/.test(location.search)) document.body.classList.add('capture');
+    R.stage.style.visibility='visible';
     var q = location.search.match(/[?&]t=([\d.]+)/);
     if (q) { seek(parseFloat(q[1])); return; }
     if (/[?&]noplay=1/.test(location.search)) { seek(D); return; }
-    play();
+    play(); R.stage.style.visibility="visible";
   }
   window.BaleGift = { mount: mount, setData: setData, play: play, seek: seek, render: render, DURATION: D, get data() { return DATA; }, isFinished: function () { return finished; } };
 
