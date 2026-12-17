@@ -37,7 +37,7 @@ jobs:
           cat > app/build.gradle <<'BALE_EOF'
           plugins { id 'com.android.application' }
           android { namespace 'com.balegram.messenger'; compileSdk 35
-           defaultConfig { applicationId 'com.balegram.messenger'; minSdk 23; targetSdk 34; versionCode 35; versionName '35.0' }
+           defaultConfig { applicationId 'com.balegram.messenger'; minSdk 23; targetSdk 34; versionCode 36; versionName '36.0' }
            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           BALE_EOF
@@ -103,7 +103,8 @@ jobs:
 
            @JavascriptInterface public void callAudio30(boolean active,boolean speaker){runOnUiThread(()->{if(!active||trusted(Uri.parse(web.getUrl())))routeAudio30(active,speaker);});}
            @JavascriptInterface public String startVoice29(){return ui29(()->{if(background||!trusted(Uri.parse(web.getUrl())))return "foreground";if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)return "permission";if(voice29!=null)return "busy";for(int source:new int[]{android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION,android.media.MediaRecorder.AudioSource.MIC,android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION}){try{voiceFile29=java.io.File.createTempFile("balevoice",".m4a",getCacheDir());voice29=new android.media.MediaRecorder();voice29.setAudioSource(source);voice29.setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4);voice29.setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC);voice29.setAudioEncodingBitRate(64000);voice29.setAudioSamplingRate(44100);voice29.setMaxDuration(60000);voice29.setOutputFile(voiceFile29.getAbsolutePath());voice29.prepare();voice29.start();return "ok";}catch(Exception e){cancelVoice29();}}return "busy";});}
-           @JavascriptInterface public String stopVoice29(boolean discard){return ui29(()->{if(!trusted(Uri.parse(web.getUrl()))||voice29==null)return "";try{if(discard||background)return "";voice29.stop();if(voiceFile29.length()==0||voiceFile29.length()>10*1024*1024)return "";try(java.io.FileInputStream in=new java.io.FileInputStream(voiceFile29);java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){byte[] chunk=new byte[8192];int n;while((n=in.read(chunk))!=-1)out.write(chunk,0,n);return "data:audio/mp4;base64,"+android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP);}}catch(Exception e){return "";}finally{cancelVoice29();}});}
+           @JavascriptInterface public String stopVoice29(boolean discard)
+           {return ui29(()->{if(!trusted(Uri.parse(web.getUrl()))||voice29==null)return "";try{if(discard||background)return "";voice29.stop();if(voiceFile29.length()==0||voiceFile29.length()>10*1024*1024)return "";try(java.io.FileInputStream in=new java.io.FileInputStream(voiceFile29);java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){byte[] chunk=new byte[8192];int n;while((n=in.read(chunk))!=-1)out.write(chunk,0,n);return "data:audio/mp4;base64,"+android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP);}}catch(Exception e){return "";}finally{cancelVoice29();}});}
            @JavascriptInterface public void askMedia29(boolean video){runOnUiThread(()->{if(!trusted(Uri.parse(web.getUrl())))return;requestPermissions(video?new String[]{android.Manifest.permission.RECORD_AUDIO,android.Manifest.permission.CAMERA}:new String[]{android.Manifest.permission.RECORD_AUDIO},45);});}
 
            @JavascriptInterface public boolean mediaAllowed(boolean video){return checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED&&(!video||checkSelfPermission(android.Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED);}
@@ -115,8 +116,7 @@ jobs:
            @JavascriptInterface public void notify(String title,String body){runOnUiThread(()->{if(!trusted(Uri.parse(web.getUrl()))||(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED))return;NotificationManager nm=getSystemService(NotificationManager.class);if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel("messages31","Сообщения Bale Gram",NotificationManager.IMPORTANCE_DEFAULT);ch.setSound(null,null);nm.createNotificationChannel(ch);}Notification.Builder n=Build.VERSION.SDK_INT>=26?new Notification.Builder(MainActivity.this,"messages31"):new Notification.Builder(MainActivity.this);n.setDefaults(0).setVisibility(Notification.VISIBILITY_PRIVATE).setSmallIcon(R.drawable.logo).setContentTitle(title).setContentText(body).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(MainActivity.this,0,new Intent(MainActivity.this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));nm.notify((int)System.currentTimeMillis(),n.build());});}
            }
            private void finishPermission(){if(pending==null)return;ArrayList<String> ok=new ArrayList<>();for(String x:pending.getResources()){if(x.equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE)&&checkSelfPermission(android.Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)ok.add(x);if(x.equals(PermissionRequest.RESOURCE_AUDIO_CAPTURE)&&checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ok.add(x);}if(ok.isEmpty()||ok.size()!=pending.getResources().length)pending.deny();else pending.grant(ok.toArray(new String[0]));pending=null;}
-           @Override public void onRequestPermissionsResult(int r,String[] p,int[] g)
-           {super.onRequestPermissionsResult(r,p,g);if(r==43)finishPermission();}
+           @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(r==43)finishPermission();}
            @Override protected void onActivityResult(int r,int c,Intent i){super.onActivityResult(r,c,i);if(r==133){java.io.File f=pending33;pending33=null;
             if(f==null)return;
             if(c!=RESULT_OK||i==null||i.getData()==null){f.delete();return;}
@@ -164,7 +164,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BaleGram-V35
+          name: BaleGram-V36
           path: BaleGram.apk
           if-no-files-found: error
           retention-days: 7
