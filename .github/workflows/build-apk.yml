@@ -104,8 +104,7 @@ jobs:
           mkdir -p app/src/main/res/drawable
           cat > app/src/main/res/drawable/logo.xml <<'BALE_EOF'
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-          <path android:fillColor="#17181B" android:pathData="M0,0H108V108H0Z"/>
-          <path android:fillColor="#FFFFFF" android:pathData="M21,49L87,25L75,83L54,65L43,76L44,58L72,36L37,54Z"/>
+          <path android:fillColor="#64A9D8" android:pathData="M18,52 Q13,55 19,59 L29,63 Q35,66 41,62 L71,41 Q76,38 73,43 L49,65 Q45,69 50,73 L69,87 Q75,91 77,83 L85,29 Q86,23 79,26 Z"/>
           </vector>
           BALE_EOF
       - name: Bundle offline interface
@@ -126,4 +125,10 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon
       - name: Prepare APK
         run: cp app/build/outputs/apk/debug/app-debug.apk BaleGram.apk
-     
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BaleGram-V31
+          path: BaleGram.apk
+          if-no-files-found: error
+          retention-days: 7
