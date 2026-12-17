@@ -125,11 +125,13 @@ jobs:
       - name: Build APK
         run: gradle :app:assembleDebug --no-daemon
       - name: Prepare APK
+      - name: Prepare APK
         run: cp app/build/outputs/apk/debug/app-debug.apk BaleGram.apk
-           - name: Upload APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BaleGram-V31
           path: BaleGram.apk
           if-no-files-found: error
+
           
